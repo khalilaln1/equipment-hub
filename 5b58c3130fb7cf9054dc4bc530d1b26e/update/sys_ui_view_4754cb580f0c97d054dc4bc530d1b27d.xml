@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_view">
+    <sys_ui_view action="INSERT_OR_UPDATE">
+        <group/>
+        <hidden>false</hidden>
+        <name>manager</name>
+        <roles>x_2057823_equipm_0.manager</roles>
+        <sys_class_name>sys_ui_view</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-16 18:19:50</sys_created_on>
+        <sys_id>4754cb580f0c97d054dc4bc530d1b27d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>manager</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_update_name>sys_ui_view_4754cb580f0c97d054dc4bc530d1b27d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-19 13:22:43</sys_updated_on>
+        <title>manager</title>
+        <user/>
+    </sys_ui_view>
+</record_update>

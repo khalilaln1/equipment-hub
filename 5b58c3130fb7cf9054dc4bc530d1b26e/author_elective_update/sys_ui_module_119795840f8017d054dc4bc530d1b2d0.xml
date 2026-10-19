@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_module">
+    <sys_ui_module action="DELETE">
+        <active>true</active>
+        <application display_value="Equipment Hub">39575d440f8017d054dc4bc530d1b27d</application>
+        <filter/>
+        <name>Test equipment</name>
+        <order/>
+        <path/>
+        <path_relative_to_root>false</path_relative_to_root>
+        <roles/>
+        <sys_class_name>sys_ui_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-15 15:47:02</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>119795840f8017d054dc4bc530d1b2d0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Test equipment</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_update_name>sys_ui_module_119795840f8017d054dc4bc530d1b2d0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-15 15:47:02</sys_updated_on>
+        <table>x_2057823_equipm_0_equipment</table>
+        <uncancelable>false</uncancelable>
+        <view_name/>
+    </sys_ui_module>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</application>
+        <file_path/>
+        <instance_id>69ee07b8ffe3cb54c812f8e4fc4fd98c</instance_id>
+        <instance_name>dev446479</instance_name>
+        <name>sys_ui_module_119795840f8017d054dc4bc530d1b2d0</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_module"><sys_ui_module action="INSERT_OR_UPDATE"><active>true</active><application display_value="Equipment Hub">39575d440f8017d054dc4bc530d1b27d</application><filter/><name>Test equipment</name><order/><path/><path_relative_to_root>false</path_relative_to_root><roles/><sys_class_name>sys_ui_module</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-10-15 15:47:02</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>119795840f8017d054dc4bc530d1b2d0</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Test equipment</sys_name><sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package><sys_policy/><sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope><sys_update_name>sys_ui_module_119795840f8017d054dc4bc530d1b2d0</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-10-15 15:47:02</sys_updated_on><table>x_2057823_equipm_0_equipment</table><uncancelable>false</uncancelable><view_name/></sys_ui_module></record_update>]]></payload>
+        <payload_hash>145293698</payload_hash>
+        <record_name>Test equipment</record_name>
+        <reverted_from/>
+        <source>a358c3130fb7cf9054dc4bc530d1b274</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-15 15:47:03</sys_created_on>
+        <sys_id>1fc75d840f8017d054dc4bc530d1b2ad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a1403eda480000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-15 15:47:03</sys_updated_on>
+        <type>Module</type>
+        <update_guid>cbc75d840b8017d0af16694408a8f2ac</update_guid>
+        <update_guid_history>cbc75d840b8017d0af16694408a8f2ac:145293698</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-15 15:52:20</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_module">sys_ui_module</sys_db_object>
+        <sys_id>3855e2487859419389b1501b731ba5b1</sys_id>
+        <sys_metadata>119795840f8017d054dc4bc530d1b2d0</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Test equipment</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_scope_delete display_value="">27cb1e8f11ab41b1a2880675b54fce19</sys_scope_delete>
+        <sys_update_name>sys_ui_module_119795840f8017d054dc4bc530d1b2d0</sys_update_name>
+        <sys_update_version display_value="sys_ui_module_119795840f8017d054dc4bc530d1b2d0">1fc75d840f8017d054dc4bc530d1b2ad</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-15 15:52:20</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
