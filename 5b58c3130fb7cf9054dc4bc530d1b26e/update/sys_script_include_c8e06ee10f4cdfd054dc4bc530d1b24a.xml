@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2057823_equipm_0.EquipmentRequestUtils</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>EquipmentRequestUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var EquipmentRequestUtils = Class.create();
+EquipmentRequestUtils.prototype = {
+    initialize: function() {},
+
+    openCountFor: function(userSysId) {
+        var ga = new GlideAggregate('x_2057823_equipm_0_equipment_request');
+        ga.addQuery('requested_for', userSysId);
+        ga.addQuery('state', 1);
+        ga.addAggregate('COUNT');
+        ga.query();
+        var count = 0;
+        if (ga.next()) {
+            count = parseInt(ga.getAggregate('COUNT'), 10);
+        }
+        return count;
+    },
+
+    openCountForEquipment: function(equipmentSysId) {
+        var ga = new GlideAggregate('x_2057823_equipm_0_equipment_request');
+        ga.addQuery('equipment', equipmentSysId);
+        ga.addQuery('state', 1);
+        ga.addAggregate('COUNT');
+        ga.query();
+        var count = 0;
+        if (ga.next()) {
+            count = parseInt(ga.getAggregate('COUNT'), 10);
+        }
+        return count;
+    },
+
+    type: 'EquipmentRequestUtils'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-20 12:59:27</sys_created_on>
+        <sys_id>c8e06ee10f4cdfd054dc4bc530d1b24a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>EquipmentRequestUtils</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_update_name>sys_script_include_c8e06ee10f4cdfd054dc4bc530d1b24a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-20 13:39:57</sys_updated_on>
+    </sys_script_include>
+</record_update>

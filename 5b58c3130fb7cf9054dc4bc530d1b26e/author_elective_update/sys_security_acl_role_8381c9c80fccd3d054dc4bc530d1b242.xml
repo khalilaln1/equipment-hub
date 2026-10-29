@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-15 14:10:06</sys_created_on>
+        <sys_id>8381c9c80fccd3d054dc4bc530d1b242</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>.x_2057823_equipm_0.user</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_security_acl display_value="">5c6185c80fccd3d054dc4bc530d1b224</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_8381c9c80fccd3d054dc4bc530d1b242</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-15 14:10:06</sys_updated_on>
+        <sys_user_role display_value="x_2057823_equipm_0.user" name="x_2057823_equipm_0.user">246807130fb7cf9054dc4bc530d1b20e</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</application>
+        <file_path/>
+        <instance_id>69ee07b8ffe3cb54c812f8e4fc4fd98c</instance_id>
+        <instance_name>dev446479</instance_name>
+        <name>sys_security_acl_role_8381c9c80fccd3d054dc4bc530d1b242</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-10-15 14:10:06</sys_created_on><sys_id>8381c9c80fccd3d054dc4bc530d1b242</sys_id><sys_mod_count>0</sys_mod_count><sys_name>.x_2057823_equipm_0.user</sys_name><sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package><sys_policy/><sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope><sys_security_acl display_value="">5c6185c80fccd3d054dc4bc530d1b224</sys_security_acl><sys_update_name>sys_security_acl_role_8381c9c80fccd3d054dc4bc530d1b242</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-10-15 14:10:06</sys_updated_on><sys_user_role display_value="x_2057823_equipm_0.user" name="x_2057823_equipm_0.user">246807130fb7cf9054dc4bc530d1b20e</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>-203555289</payload_hash>
+        <record_name>.x_2057823_equipm_0.user</record_name>
+        <reverted_from/>
+        <source>a358c3130fb7cf9054dc4bc530d1b274</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-15 14:10:06</sys_created_on>
+        <sys_id>4b914dc80fccd3d054dc4bc530d1b28d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a13fe6190b0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-15 14:10:06</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>0b914dc800ccd3d08d21dd60e8bca58c</update_guid>
+        <update_guid_history>0b914dc800ccd3d08d21dd60e8bca58c:-203555289</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value=".x_2057823_equipm_0.user">4afed48e0f08931454dc4bc530d1b25b</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-21 16:46:36</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>2a4087c50ea34e8cb4fd7fed8cd071c4</sys_id>
+        <sys_metadata>8381c9c80fccd3d054dc4bc530d1b242</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>.x_2057823_equipm_0.user</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_parent display_value="x_2057823_equipm_0_equipment_request">5c6185c80fccd3d054dc4bc530d1b224</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_scope_delete display_value="">27cb1e8f11ab41b1a2880675b54fce19</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_8381c9c80fccd3d054dc4bc530d1b242</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_8381c9c80fccd3d054dc4bc530d1b242">4b914dc80fccd3d054dc4bc530d1b28d</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-21 16:46:36</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_data_policy_rule">
+    <sys_data_policy_rule action="INSERT_OR_UPDATE">
+        <disabled>ignore</disabled>
+        <field>asset_tag</field>
+        <mandatory>true</mandatory>
+        <sys_class_name>sys_data_policy_rule</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-29 14:27:26</sys_created_on>
+        <sys_data_policy display_value="asset tag required ">8c6bcd6c0f1cd71054dc4bc530d1b264</sys_data_policy>
+        <sys_id>03cb4dac0f1cd71054dc4bc530d1b230</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>asset_tag</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_update_name>sys_data_policy_rule_03cb4dac0f1cd71054dc4bc530d1b230</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-29 14:27:26</sys_updated_on>
+        <table>x_2057823_equipm_0_equipment</table>
+    </sys_data_policy_rule>
+</record_update>

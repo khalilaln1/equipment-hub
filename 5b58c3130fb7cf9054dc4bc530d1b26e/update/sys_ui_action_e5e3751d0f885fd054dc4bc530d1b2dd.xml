@@ -7,7 +7,7 @@
 
 }]]></client_script_v2>
         <comments/>
-        <condition>current.state == 1</condition>
+        <condition>current.state == 1 &amp;&amp; current.canWrite()</condition>
         <form_action>true</form_action>
         <form_button>true</form_button>
         <form_button_icon/>
@@ -32,12 +32,19 @@
         <name>Start work </name>
         <onclick/>
         <order>100</order>
-        <script><![CDATA[current.state = 2;
-current.assigned_to = gs.getUserID();
-current.work_notes = 'Work started by ' + gs.getUserDisplayName();
-current.update();
-gs.addInfoMessage('Request ' + current.number + ' is now in progress.');
-action.setRedirectURL(current);]]></script>
+        <script><![CDATA[if (!current.canWrite()) {
+    gs.addErrorMessage('You do not have permission to start work on this request.');
+    action.setRedirectURL(current);
+} else {
+    current.state = 2;
+    current.assigned_to = gs.getUserID();
+    current.work_notes = 'Work started by ' + gs.getUserDisplayName();
+    var result = current.update();
+    if (result) {
+        gs.addInfoMessage('Request ' + current.number + ' is now in progress.');
+    }
+    action.setRedirectURL(current);
+}]]></script>
         <show_form_icon_only>false</show_form_icon_only>
         <show_insert>false</show_insert>
         <show_list_icon_only>false</show_list_icon_only>
@@ -50,7 +57,7 @@ action.setRedirectURL(current);]]></script>
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>e5e3751d0f885fd054dc4bc530d1b2dd</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Start work </sys_name>
         <sys_overrides/>
         <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
@@ -58,7 +65,7 @@ action.setRedirectURL(current);]]></script>
         <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
         <sys_update_name>sys_ui_action_e5e3751d0f885fd054dc4bc530d1b2dd</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-19 15:13:31</sys_updated_on>
+        <sys_updated_on>2026-10-26 15:30:18</sys_updated_on>
         <table>x_2057823_equipm_0_equipment_request</table>
         <ui11_compatible>true</ui11_compatible>
         <ui16_compatible>false</ui16_compatible>
