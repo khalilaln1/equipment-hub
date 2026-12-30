@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2057823_equipm_0.EquipmentAssistant</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>EquipmentAssistant</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var EquipmentAssistant = Class.create();
+EquipmentAssistant.prototype = {
+  initialize: function() {},
+
+  interpret: function(sentence) {
+    var key = gs.getProperty('x_2057823_equipm_0.ai_api_key');
+    var model = gs.getProperty('x_2057823_equipm_0.ai_model', 'gemini-3.5-flash-lite');
+    var today = new GlideDate().getValue();
+
+    var prompt =
+      'You convert a sentence about IT equipment into JSON. Today is ' + today + '.\n' +
+      'Equipment fields: name, asset_tag, category (Laptop, Monitor, Phone, Accessory), ' +
+      'status (available, retired, in_repair), purchase_date (YYYY-MM-DD).\n' +
+      'Return ONLY one of these JSON shapes:\n' +
+      '{"intent":"search","query":"<ServiceNow encoded query using the fields above>"}\n' +
+      '{"intent":"request","items":[{"category":"Laptop","quantity":1}],"priority":"low|medium|high","needed_by":"YYYY-MM-DD or empty"}\n' +
+      '{"intent":"unclear"}\n' +
+      'Sentence: ' + sentence;
+
+    var body = JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: 'application/json', temperature: 0 }
+    });
+
+    var res;
+    for (var i = 0; i < 2; i++) {
+      var r = new sn_ws.RESTMessageV2();
+      r.setEndpoint('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent');
+      r.setHttpMethod('POST');
+      r.setRequestHeader('x-goog-api-key', key);
+      r.setRequestHeader('Content-Type', 'application/json');
+      r.setRequestBody(body);
+      res = r.execute();
+      if (res.getStatusCode() == 200) break;
+    }
+
+    if (res.getStatusCode() != 200) {
+      return { intent: 'error', message: 'AI unavailable (' + res.getStatusCode() + ')' };
+    }
+
+    try {
+      var data = JSON.parse(res.getBody());
+      var parts = data.candidates[0].content.parts;
+      var text = '';
+      for (var p = 0; p < parts.length; p++) {
+        if (parts[p].text) { text = parts[p].text; break; }
+      }
+      return JSON.parse(text);
+    } catch (e) {
+      return { intent: 'error', message: 'Could not read the AI answer' };
+    }
+  },
+
+  search: function(query) {
+    var allowed = ['name', 'asset_tag', 'category', 'status', 'purchase_date', 'serial_number'];
+    var clauses = String(query).split('^');
+    for (var i = 0; i < clauses.length; i++) {
+      var c = clauses[i].replace(/^(ORDERBYDESC|ORDERBY|OR|NQ)/, '');
+      if (!c) continue;
+      var m = c.match(/^([a-z_]+)/);
+      if (!m || allowed.indexOf(m[1]) == -1) {
+        return { ok: false, message: 'Invalid field in query' };
+      }
+    }
+    var gr = new GlideRecord('x_2057823_equipm_0_equipment');
+    gr.addEncodedQuery(query);
+    gr.query();
+    var rows = [];
+    while (gr.next() && rows.length < 10) {
+      rows.push({
+        name: gr.getValue('name'),
+        asset_tag: gr.getValue('asset_tag'),
+        category: gr.getDisplayValue('category'),
+        status: gr.getDisplayValue('status'),
+        purchase_date: gr.getValue('purchase_date')
+      });
+    }
+    return {
+      ok: true,
+      count: gr.getRowCount(),
+      rows: rows,
+      url: 'x_2057823_equipm_0_equipment_list.do?sysparm_query=' + encodeURIComponent(query)
+    };
+  },
+  planRequest: function(ai) {
+    var cats = ['Laptop', 'Monitor', 'Phone', 'Accessory'];
+    var plan = [];
+    var items = ai.items || [];
+	var busy = [];
+    var rq = new GlideRecord('x_2057823_equipm_0_equipment_request');
+    rq.addActiveQuery();
+    rq.addNotNullQuery('equipment');
+    rq.query();
+    while (rq.next()) busy.push(rq.getValue('equipment'));
+    for (var i = 0; i < items.length; i++) {
+      var cat = items[i].category;
+      if (cats.indexOf(cat) == -1) continue;
+      var qty = Math.min(Math.max(parseInt(items[i].quantity, 10) || 1, 1), 5);
+      var gr = new GlideRecord('x_2057823_equipm_0_equipment');
+      gr.addQuery('category', cat);
+      gr.addQuery('status', 'available');
+	  if (busy.length) gr.addQuery('sys_id', 'NOT IN', busy.join(','));
+      gr.setLimit(qty);
+      gr.query();
+      var ids = [], names = [];
+      while (gr.next()) {
+        ids.push(gr.getUniqueValue());
+        names.push(gr.getValue('name') + ' (' + gr.getValue('asset_tag') + ')');
+      }
+      var alts = [];
+      if (ids.length < qty) {
+        if (busy.length) {
+          var g2 = new GlideRecord('x_2057823_equipm_0_equipment');
+          g2.addQuery('category', cat);
+          g2.addQuery('status', 'available');
+          g2.addQuery('sys_id', 'IN', busy.join(','));
+          g2.setLimit(3);
+          g2.query();
+          while (g2.next()) alts.push(g2.getValue('name') + ' (' + g2.getValue('asset_tag') + '), already requested');
+        }
+        var g3 = new GlideRecord('x_2057823_equipm_0_equipment');
+        g3.addQuery('category', cat);
+        g3.addQuery('status', 'in_repair');
+        g3.setLimit(3);
+        g3.query();
+        while (g3.next()) alts.push(g3.getValue('name') + ' (' + g3.getValue('asset_tag') + '), in repair');
+      }
+      plan.push({ category: cat, requested: qty, available: ids.length, equipment_ids: ids, equipment_names: names, alternatives: alts });
+    }
+    var pr = ['low', 'medium', 'high'].indexOf(ai.priority) > -1 ? ai.priority : 'medium';
+    var nb = /^\d{4}-\d{2}-\d{2}$/.test(ai.needed_by || '') ? ai.needed_by : '';
+    return { ok: plan.length > 0, plan: plan, priority: pr, needed_by: nb };
+  },
+
+  createRequests: function(planResult, sentence) {
+    var created = [], failed = [];
+    for (var i = 0; i < planResult.plan.length; i++) {
+      var item = planResult.plan[i];
+      for (var j = 0; j < item.equipment_ids.length; j++) {
+        var gr = new GlideRecord('x_2057823_equipm_0_equipment_request');
+        gr.initialize();
+        gr.setValue('equipment', item.equipment_ids[j]);
+		gr.setValue('priority', { low: '4', medium: '3', high: '2' }[planResult.priority] || '3');
+        gr.setValue('requested_for', gs.getUserID());
+        if (planResult.needed_by) gr.setValue('needed_by', planResult.needed_by);
+        gr.setValue('justification', '[AI assistant, priority ' + planResult.priority + '] ' + sentence);
+        var id = gr.insert();
+        if (id) created.push(id);
+        else failed.push(item.equipment_names[j] + ': ' + gr.getLastErrorMessage());
+      }
+    }
+    return { created: created, failed: failed };
+  },
+  type: 'EquipmentAssistant'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 14:51:38</sys_created_on>
+        <sys_id>571446360fb4db1054dc4bc530d1b2cf</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>EquipmentAssistant</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_update_name>sys_script_include_571446360fb4db1054dc4bc530d1b2cf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 16:01:04</sys_updated_on>
+    </sys_script_include>
+</record_update>

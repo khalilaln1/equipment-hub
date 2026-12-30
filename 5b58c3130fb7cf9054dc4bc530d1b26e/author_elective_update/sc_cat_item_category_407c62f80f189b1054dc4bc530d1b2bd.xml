@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category">
+    <sc_cat_item_category action="DELETE">
+        <sc_cat_item display_value="Request equipment">42e662fc0fd49b1054dc4bc530d1b220</sc_cat_item>
+        <sc_category display_value="Hardware">d258b953c611227a0146101fb1be7c31</sc_category>
+        <sys_class_name>sc_cat_item_category</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 16:07:58</sys_created_on>
+        <sys_id>407c62f80f189b1054dc4bc530d1b2bd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Hardware.Request equipment</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_update_name>sc_cat_item_category_407c62f80f189b1054dc4bc530d1b2bd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 16:07:58</sys_updated_on>
+    </sc_cat_item_category>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</application>
+        <file_path/>
+        <instance_id>69ee07b8ffe3cb54c812f8e4fc4fd98c</instance_id>
+        <instance_name>dev446479</instance_name>
+        <name>sc_cat_item_category_407c62f80f189b1054dc4bc530d1b2bd</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="Request equipment">42e662fc0fd49b1054dc4bc530d1b220</sc_cat_item><sc_category display_value="Hardware">d258b953c611227a0146101fb1be7c31</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-10-30 16:07:58</sys_created_on><sys_id>407c62f80f189b1054dc4bc530d1b2bd</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Hardware.Request equipment</sys_name><sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package><sys_policy/><sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope><sys_update_name>sc_cat_item_category_407c62f80f189b1054dc4bc530d1b2bd</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-10-30 16:07:58</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+        <payload_hash>-493768374</payload_hash>
+        <record_name>Hardware.Request equipment</record_name>
+        <reverted_from/>
+        <source>619ed6ed0f0cdfd054dc4bc530d1b29a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 16:07:58</sys_created_on>
+        <sys_id>4c7c62f80f189b1054dc4bc530d1b2df</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a18d9166400000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 16:07:58</sys_updated_on>
+        <type>Catalog Item Category</type>
+        <update_guid>087c62f8cf189b1062ef5f84e01ee9de</update_guid>
+        <update_guid_history>087c62f8cf189b1062ef5f84e01ee9de:-493768374</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Hardware.Request equipment">507ca2f80f189b1054dc4bc530d1b231</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-30 16:07:59</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_category">sc_cat_item_category</sys_db_object>
+        <sys_id>54e3e0d967ab4f07977fd99b1ba72301</sys_id>
+        <sys_metadata>407c62f80f189b1054dc4bc530d1b2bd</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Hardware.Request equipment</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_scope_delete display_value="">27cb1e8f11ab41b1a2880675b54fce19</sys_scope_delete>
+        <sys_update_name>sc_cat_item_category_407c62f80f189b1054dc4bc530d1b2bd</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_category_407c62f80f189b1054dc4bc530d1b2bd">4c7c62f80f189b1054dc4bc530d1b2df</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-30 16:07:59</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

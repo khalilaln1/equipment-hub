@@ -24,6 +24,7 @@
         <scope>x_2057823_equipm_0</scope>
         <scoped_administration>false</scoped_administration>
         <short_description/>
+        <sn_managed>false</sn_managed>
         <source>x_2057823_equipm_0</source>
         <store_correlation_id/>
         <store_url/>
@@ -33,16 +34,16 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-13 16:03:24</sys_created_on>
         <sys_id>5b58c3130fb7cf9054dc4bc530d1b26e</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-13 16:03:24</sys_updated_on>
+        <sys_updated_on>2026-12-04 15:29:51</sys_updated_on>
         <template/>
         <trackable>true</trackable>
         <uninstall_blocked>false</uninstall_blocked>
         <user_role/>
         <vendor/>
         <vendor_prefix/>
-        <version>1.0.0</version>
+        <version>1.0.1</version>
     </sys_app>
     <sys_translated_text action="delete_multiple" query="documentkey=5b58c3130fb7cf9054dc4bc530d1b26e"/>
 </record_update>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2057823_equipm_0.EquipmentAssistantAjax</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>EquipmentAssistantAjax</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var EquipmentAssistantAjax = Class.create();
+EquipmentAssistantAjax.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+  ask: function() {
+    var sentence = String(this.getParameter('sysparm_sentence') || '').substring(0, 300);
+    var ea = new EquipmentAssistant();
+    var ai = ea.interpret(sentence);
+    var out;
+    if (ai.intent == 'search') {
+      out = { intent: 'search', result: ea.search(ai.query) };
+    } else if (ai.intent == 'request') {
+      out = { intent: 'request', plan: ea.planRequest(ai) };
+    } else {
+      out = { intent: ai.intent || 'unclear', message: ai.message || 'I did not understand. Try rephrasing.' };
+    }
+    return JSON.stringify(out);
+  },
+
+  confirm: function() {
+    var sentence = String(this.getParameter('sysparm_sentence') || '').substring(0, 300);
+    var ea = new EquipmentAssistant();
+    var ai = ea.interpret(sentence);
+    if (ai.intent != 'request') {
+      return JSON.stringify({ created: [], failed: ['Not a request'] });
+    }
+    var plan = ea.planRequest(ai);
+    return JSON.stringify(ea.createRequests(plan, sentence));
+  },
+
+  type: 'EquipmentAssistantAjax'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 15:04:10</sys_created_on>
+        <sys_id>b99646f20fb4db1054dc4bc530d1b2b6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>EquipmentAssistantAjax</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_update_name>sys_script_include_b99646f20fb4db1054dc4bc530d1b2b6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 15:04:10</sys_updated_on>
+    </sys_script_include>
+</record_update>

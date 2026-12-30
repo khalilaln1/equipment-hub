@@ -545,6 +545,7 @@
         <ui_id>d9de7e52-66d0-44b6-849c-da75ce7f02b2</ui_id>
     </sys_hub_pill_compound>
     <sys_hub_flow_variable action="delete_multiple" query="model=c0da72fb0fc8931054dc4bc530d1b2e1"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_c0da72fb0fc8931054dc4bc530d1b2e1"/>
     <sys_documentation action="INSERT_OR_UPDATE">
         <element>table_name</element>
         <help/>
@@ -1088,6 +1089,7 @@
         <ui_id>f978501f-55ba-4e92-8e70-4dda1db84d72</ui_id>
     </sys_hub_pill_compound>
     <sys_hub_flow_variable action="delete_multiple" query="model=e75b033f0f4c931054dc4bc530d1b2f2"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_e75b033f0f4c931054dc4bc530d1b2f2"/>
     <sys_documentation action="INSERT_OR_UPDATE">
         <element>current</element>
         <help/>
@@ -1139,7 +1141,7 @@
     <sys_hub_flow action="UPDATE">
         <sys_id>c0da72fb0fc8931054dc4bc530d1b2e1</sys_id>
         <latest_snapshot>e75b033f0f4c931054dc4bc530d1b2f2</latest_snapshot>
-        <compiler_build>glide-australia-02-11-2026__patch3-05-25-2026_06-12-2026_1106.zip</compiler_build>
+        <compiler_build>glide-australia-02-11-2026__patch7-09-17-2026_10-06-2026_0905.zip</compiler_build>
         <version_record/>
     </sys_hub_flow>
     <sys_flow_trigger_plan action="delete_multiple" query="plan_id=c0da72fb0fc8931054dc4bc530d1b2e1^sys_idNOT INb75b433f0f4c931054dc4bc530d1b258"/>
@@ -1147,7 +1149,7 @@
         <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
         <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"b75b433f0f4c931054dc4bc530d1b258","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
         <plan_id>c0da72fb0fc8931054dc4bc530d1b2e1</plan_id>
-        <snapshot>2291df3b0f8c931054dc4bc530d1b215</snapshot>
+        <snapshot>6226023a0fb4db1054dc4bc530d1b20d</snapshot>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-27 15:49:12</sys_created_on>
         <sys_domain>global</sys_domain>

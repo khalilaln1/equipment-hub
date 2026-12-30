@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script><![CDATA[function el(tag, text, cls) {
+  var e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function show(node) {
+  var out = document.getElementById('out');
+  out.innerHTML = '';
+  out.appendChild(node);
+}
+
+function setBusy(b) {
+  document.getElementById('askBtn').disabled = b;
+}
+
+function loading(text) {
+  var c = el('div', null, 'ea-card');
+  c.appendChild(el('span', null, 'ea-spin'));
+  c.appendChild(document.createTextNode(text));
+  show(c);
+}
+
+function badge(text, cls) {
+  return el('span', text, 'ea-badge ' + cls);
+}
+
+function makeTable(headers, rows) {
+  var t = el('table', null, 'ea-table');
+  var thead = el('tr');
+  for (var i = 0; i < headers.length; i++) thead.appendChild(el('th', headers[i]));
+  t.appendChild(thead);
+  for (var r = 0; r < rows.length; r++) {
+    var tr = el('tr');
+    for (var c = 0; c < rows[r].length; c++) {
+      var td = el('td');
+      var v = rows[r][c];
+      if (typeof v === 'string') td.textContent = v;
+      else td.appendChild(v);
+      tr.appendChild(td);
+    }
+    t.appendChild(tr);
+  }
+  return t;
+}
+
+function useExample(btn) {
+  document.getElementById('sentence').value = btn.textContent;
+  ask();
+}
+
+function ask() {
+  var s = document.getElementById('sentence').value;
+  if (!s) return;
+  setBusy(true);
+  loading('Thinking...');
+  var ga = new GlideAjax('x_2057823_equipm_0.EquipmentAssistantAjax');
+  ga.addParam('sysparm_name', 'ask');
+  ga.addParam('sysparm_sentence', s);
+  ga.getXMLAnswer(function(answer) {
+    setBusy(false);
+    if (!answer) {
+      var c = el('div', null, 'ea-card');
+      c.appendChild(el('p', 'No answer from the server. Check the Script Include role and the system log.'));
+      show(c);
+      return;
+    }
+    render(JSON.parse(answer), s);
+  });
+}
+
+function render(r, sentence) {
+  var card = el('div', null, 'ea-card');
+
+  if (r.intent == 'search') {
+    if (!r.result.ok) {
+      card.appendChild(el('p', r.result.message));
+    } else if (r.result.count == 0) {
+      card.appendChild(el('h3', 'No equipment found'));
+      card.appendChild(el('p', 'Try describing it differently.', 'ea-muted'));
+    } else {
+      card.appendChild(el('h3', r.result.count + ' item(s) found'));
+      var rows = [];
+      for (var i = 0; i < r.result.rows.length; i++) {
+        var x = r.result.rows[i];
+        rows.push([x.asset_tag || '', x.name || '', x.category || '', x.status || '', x.purchase_date || '']);
+      }
+      card.appendChild(makeTable(['Asset tag', 'Name', 'Category', 'Status', 'Purchased'], rows));
+      if (r.result.count > r.result.rows.length) {
+        card.appendChild(el('p', 'Showing the first ' + r.result.rows.length + '.', 'ea-muted'));
+      }
+      var a = el('a', 'Open the full list');
+      a.href = '/' + r.result.url;
+      a.target = '_blank';
+      var p = el('p', null, 'ea-muted');
+      p.appendChild(a);
+      card.appendChild(p);
+    }
+
+  } else if (r.intent == 'request') {
+    var any = false;
+    var trs = [];
+    for (var k = 0; k < r.plan.plan.length; k++) {
+      var it = r.plan.plan[k];
+      for (var j = 0; j < it.requested; j++) {
+        if (j < it.available) {
+          trs.push([it.category, it.equipment_names[j], badge('In stock', 'ea-ok')]);
+          any = true;
+        } else {
+          trs.push([it.category, 'None available', badge('Out of stock', 'ea-no')]);
+        }
+      }
+    }
+    card.appendChild(el('h3', 'Here is what I will request'));
+    card.appendChild(makeTable(['Type', 'Item', 'Stock'], trs));
+    for (var m = 0; m < r.plan.plan.length; m++) {
+      var pi = r.plan.plan[m];
+      if (pi.alternatives && pi.alternatives.length) {
+        card.appendChild(el('p', 'Closest options for ' + pi.category + ': ' + pi.alternatives.join('; ') + '.', 'ea-muted'));
+      }
+    }
+
+    var meta = el('p', null, 'ea-muted');
+    meta.appendChild(document.createTextNode('Priority '));
+    meta.appendChild(badge(r.plan.priority, r.plan.priority == 'high' ? 'ea-high' : 'ea-low'));
+    if (r.plan.needed_by) meta.appendChild(document.createTextNode('  Needed by ' + r.plan.needed_by));
+    card.appendChild(meta);
+
+    var actions = el('div', null, 'ea-actions');
+    if (any) {
+      var b = el('button', 'Confirm request', 'ea-btn');
+      b.onclick = function() { confirmRequest(sentence); };
+      actions.appendChild(b);
+    }
+    var cancel = el('button', any ? 'Cancel' : 'Close', 'ea-btn secondary');
+    cancel.onclick = function() { show(el('div')); };
+    actions.appendChild(cancel);
+    card.appendChild(actions);
+    if (!any) card.appendChild(el('p', 'Nothing is in stock for this request, so nothing will be created.', 'ea-muted'));
+
+  } else {
+    card.appendChild(el('p', r.message || 'I did not understand. Try rephrasing.'));
+  }
+  show(card);
+}
+
+function confirmRequest(sentence) {
+  setBusy(true);
+  loading('Creating your request...');
+  var ga = new GlideAjax('x_2057823_equipm_0.EquipmentAssistantAjax');
+  ga.addParam('sysparm_name', 'confirm');
+  ga.addParam('sysparm_sentence', sentence);
+  ga.getXMLAnswer(function(answer) {
+    setBusy(false);
+    var card = el('div', null, 'ea-card');
+    if (!answer) {
+      card.appendChild(el('p', 'No answer from the server.'));
+      show(card);
+      return;
+    }
+    var r = JSON.parse(answer);
+    card.appendChild(el('h3', r.created.length + ' request(s) created'));
+    if (r.failed.length) card.appendChild(el('p', 'Failed: ' + r.failed.join('; '), 'ea-muted'));
+    var a = el('a', 'Open Equipment Requests');
+    a.href = '/x_2057823_equipm_0_equipment_request_list.do';
+    a.target = '_blank';
+    var p = el('p', null, 'ea-muted');
+    p.appendChild(a);
+    card.appendChild(p);
+    show(card);
+  });
+}
+
+var recog = null;
+
+function toggleMic() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var btn = document.getElementById('micBtn');
+  var input = document.getElementById('sentence');
+  if (!SR) {
+    input.placeholder = 'Voice input is not supported in this browser. Use Chrome or Edge.';
+    return;
+  }
+  if (recog) { recog.stop(); return; }
+  recog = new SR();
+  recog.lang = document.getElementById('micLang').value;
+  recog.interimResults = true;
+  recog.continuous = false;
+  btn.classList.add('on');
+  recog.onresult = function(e) {
+    var t = '';
+    for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+    input.value = t;
+  };
+  recog.onerror = function() {
+    input.placeholder = 'I could not hear you. Check the microphone permission.';
+  };
+  recog.onend = function() {
+    btn.classList.remove('on');
+    recog = null;
+    if (input.value) ask();
+  };
+  recog.start();
+}]]></client_script>
+        <description/>
+        <direct>false</direct>
+        <endpoint>x_2057823_equipm_0_equipment_assistant.do</endpoint>
+        <html><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide">
+<style>
+  body{margin:0}
+  .ea-page{min-height:100vh;background:#f3f6fb;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#0f1b2d}
+  .ea-top{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:#fff;border-bottom:1px solid #e4eaf3}
+  .ea-brand{display:flex;align-items:center;gap:12px}
+  .ea-brand b{font-size:17px;letter-spacing:.2px}
+  .ea-pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#14b8a6,#6366f1);color:#fff}
+  .ea-powered{font-size:12px;color:#5d6b82}
+
+  .ea-hero{background:radial-gradient(1100px 420px at 15% -10%,rgba(99,102,241,.40),transparent),radial-gradient(900px 420px at 95% 0,rgba(20,184,166,.38),transparent),#0f1b2d;color:#fff;padding:64px 20px 56px;text-align:center}
+  .ea-hero h1{font-size:46px;line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.8px;color:#fff}
+  .ea-grad{display:inline-block;margin:0 .22em;background:linear-gradient(90deg,#5eead4,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ea-hero p{margin:0 auto 32px;max-width:560px;color:#c3cde0;font-size:17px;line-height:1.5}
+
+  .ea-search{box-sizing:border-box;width:100%;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#ffffff;padding:8px;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .ea-search input{flex:1 1 auto !important;width:100% !important;min-width:0;height:52px !important;box-sizing:border-box;border:0 !important;outline:none !important;box-shadow:none !important;background:transparent !important;font-size:17px !important;padding:0 16px !important;color:#0f1b2d !important}
+  .ea-search input::placeholder{color:#8794a8}
+
+  .ea-btn{appearance:none !important;-webkit-appearance:none !important;flex:0 0 auto;height:52px !important;padding:0 30px !important;font-size:16px !important;font-weight:700 !important;letter-spacing:.2px;border:0 !important;border-radius:12px !important;background:linear-gradient(135deg,#14b8a6,#6366f1) !important;color:#ffffff !important;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px rgba(99,102,241,.35);transition:transform .15s,box-shadow .15s,filter .15s}
+  .ea-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(99,102,241,.45);filter:brightness(1.06)}
+  .ea-btn:active{transform:translateY(0)}
+  .ea-btn:disabled{opacity:.5;cursor:default;transform:none}
+  .ea-btn.secondary{background:#ffffff !important;color:#0f1b2d !important;border:1px solid #cfd8e6 !important;box-shadow:none}
+  .ea-btn.secondary:hover{background:#f3f6fb !important;transform:none}
+  .ea-actions .ea-btn{height:46px !important}
+
+  .ea-chips{max-width:760px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .ea-chip{appearance:none !important;-webkit-appearance:none !important;padding:9px 16px !important;font-size:13px !important;border:1px solid rgba(255,255,255,.28) !important;border-radius:999px !important;background:rgba(255,255,255,.10) !important;color:#eef3fb !important;cursor:pointer;transition:background .15s,transform .15s}
+  .ea-chip:hover{background:rgba(255,255,255,.22) !important;transform:translateY(-1px)}
+
+  .ea-main{max-width:840px;margin:0 auto;padding:8px 20px 48px}
+  .ea-card{margin-top:24px;padding:22px;border:1px solid #e1e8f2;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(15,27,45,.06)}
+  .ea-card h3{margin:0 0 14px;font-size:19px}
+  .ea-table{width:100%;border-collapse:collapse;font-size:14px}
+  .ea-table th{text-align:left;color:#5d6b82;font-weight:600;padding:8px;border-bottom:1px solid #e6ecf3;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  .ea-table td{padding:12px 8px;border-bottom:1px solid #f0f3f8}
+  .ea-badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700}
+  .ea-ok{background:#dcf7ef;color:#0b6b57}
+  .ea-no{background:#fde7e7;color:#a12a2a}
+  .ea-high{background:#ffefd1;color:#8a5600}
+  .ea-low{background:#e6ecf5;color:#34475f}
+  .ea-actions{margin-top:20px;display:flex;gap:10px;align-items:center}
+  .ea-muted{color:#5d6b82;font-size:14px;margin:14px 0 0}
+  .ea-spin{display:inline-block;width:16px;height:16px;border:2px solid #cfd8e6;border-top-color:#14b8a6;border-radius:50%;animation:ea-s .8s linear infinite;vertical-align:middle;margin-right:10px}
+  @keyframes ea-s{to{transform:rotate(360deg)}}
+
+  .ea-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .ea-step{background:#fff;border:1px solid #e1e8f2;border-radius:16px;padding:20px}
+  .ea-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#14b8a6,#6366f1);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .ea-step b{display:block;margin-bottom:6px}
+  .ea-step span{color:#5d6b82;font-size:14px;line-height:1.5}
+  .ea-foot{text-align:center;color:#8794a8;font-size:12px;padding:0 20px 32px}
+
+  .ea-mic{appearance:none !important;-webkit-appearance:none !important;flex:0 0 auto;width:48px;height:48px;padding:0 !important;border-radius:50% !important;border:1px solid #d5dde8 !important;background:#f3f6fb !important;color:#34475f !important;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .ea-mic:hover{background:#e6ecf5 !important}
+  .ea-mic.on{background:#fde7e7 !important;color:#a12a2a !important;border-color:#f3b5b5 !important;animation:ea-pulse 1.2s infinite}
+  @keyframes ea-pulse{0%{box-shadow:0 0 0 0 rgba(220,60,60,.35)}100%{box-shadow:0 0 0 14px rgba(220,60,60,0)}}
+  .ea-lang{flex:0 0 auto;height:40px;border:1px solid #d5dde8;border-radius:10px;background:#fff;color:#34475f;font-size:13px;padding:0 6px}
+  
+  @media (max-width:640px){
+    .ea-hero h1{font-size:30px}
+    .ea-top{padding:12px 16px}
+    .ea-powered{display:none}
+    .ea-search{flex-direction:column;align-items:stretch}
+    .ea-steps{grid-template-columns:1fr}
+  }
+</style>
+
+<div class="ea-page">
+  <div class="ea-top">
+    <div class="ea-brand">
+      <svg width="40" height="40" viewBox="0 0 40 40">
+        <defs>
+          <linearGradient id="eag" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#22d3b6"/>
+            <stop offset="1" stop-color="#6366f1"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="11" fill="url(#eag)"/>
+        <rect x="9" y="12" width="22" height="15" rx="3" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+        <path d="M14 32h12" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="30" cy="11" r="3.4" fill="#ffffff"/>
+      </svg>
+      <b>Equipment Hub</b>
+      <span class="ea-pill">AI Assistant</span>
+    </div>
+    <div class="ea-powered">Powered by Gemini</div>
+  </div>
+
+  <div class="ea-hero">
+    <h1>What do you <span class="ea-grad">need</span> today?</h1>
+    <p>Search the inventory or request equipment in plain words. I check real stock, and nothing is created until you confirm.</p>
+    <div class="ea-search">
+      <input id="sentence" type="text" placeholder="Example: I need a laptop and a monitor for a new hire, urgent"
+             onkeydown="if(event.key==='Enter'){ask();}"/>
+        <select id="micLang" class="ea-lang">
+        <option value="en-US">EN</option>
+        <option value="fr-FR">FR</option>
+      </select>
+      <button id="micBtn" class="ea-mic" onclick="toggleMic()" title="Speak">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="3" width="6" height="12" rx="3"/>
+          <path d="M5 11a7 7 0 0 0 14 0"/>
+          <path d="M12 18v3"/>
+        </svg>
+      </button>
+      <button id="askBtn" class="ea-btn" onclick="ask()">Ask</button>
+    </div>
+    <div class="ea-chips">
+      <button class="ea-chip" onclick="useExample(this)">Show available laptops</button>
+      <button class="ea-chip" onclick="useExample(this)">Phones bought after September 2026</button>
+      <button class="ea-chip" onclick="useExample(this)">I need a laptop and a monitor for a new hire starting Monday, urgent</button>
+    </div>
+  </div>
+
+  <div class="ea-main">
+    <div id="out"></div>
+
+    <div class="ea-steps">
+      <div class="ea-step">
+        <div class="ea-num">1</div>
+        <b>Describe</b>
+        <span>Write what you need as you would say it to a colleague.</span>
+      </div>
+      <div class="ea-step">
+        <div class="ea-num">2</div>
+        <b>Review</b>
+        <span>See exactly which items are in stock before anything happens.</span>
+      </div>
+      <div class="ea-step">
+        <div class="ea-num">3</div>
+        <b>Confirm</b>
+        <span>Only your confirmation creates the request and starts the approval flow.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ea-foot">Built on ServiceNow: validated queries, live stock check, human confirmation.</div>
+</div>
+</j:jelly>]]></html>
+        <name>equipment_assistant</name>
+        <processing_script/>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-30 15:07:17</sys_created_on>
+        <sys_id>d0b782fa0fb4db1054dc4bc530d1b2b9</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>equipment_assistant</sys_name>
+        <sys_package display_value="Equipment Hub" source="x_2057823_equipm_0">5b58c3130fb7cf9054dc4bc530d1b26e</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Equipment Hub">5b58c3130fb7cf9054dc4bc530d1b26e</sys_scope>
+        <sys_update_name>sys_ui_page_d0b782fa0fb4db1054dc4bc530d1b2b9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-30 16:05:39</sys_updated_on>
+    </sys_ui_page>
+</record_update>
