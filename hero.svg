@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Equipment Hub, a ServiceNow scoped application. Someone writes: I need a laptop, urgent. The assistant finds one and waits for Confirm. The laptop goes from Available to Loaned to Available again.">
+<style>
+.on{opacity:0}.o0{animation:a 9s infinite}.o1{animation:b 9s infinite}.o2{animation:c 9s infinite}
+@keyframes a{0%,30%{opacity:1}34%,96%{opacity:0}100%{opacity:1}}
+@keyframes b{0%,30%{opacity:0}34%,63%{opacity:1}67%,100%{opacity:0}}
+@keyframes c{0%,63%{opacity:0}67%,96%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.on{animation:none}.o0{opacity:1}}
+</style>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="600" rx="18" fill="#0f2b3d"/>
+<text x="56" y="92" font-size="22" fill="#6fd35a" font-weight="600" text-anchor="start">ServiceNow scoped application</text>
+<text x="54" y="166" font-size="64" fill="#ffffff" font-weight="700" text-anchor="start">Equipment Hub</text>
+<text x="56" y="226" font-size="30" fill="#ffffff" font-weight="600" text-anchor="start">Ask for it. Get it. Bring it back.</text>
+<text x="56" y="270" font-size="24" fill="#c6d3dc" font-weight="400" text-anchor="start">Nobody chases a laptop</text>
+<text x="56" y="302" font-size="24" fill="#c6d3dc" font-weight="400" text-anchor="start">in a spreadsheet again.</text>
+<rect x="620" y="44" width="532" height="372" rx="12" fill="#0a2130" stroke="#2f566e" stroke-width="2"/>
+<text x="648" y="86" font-size="22" fill="#c6d3dc" font-weight="600" text-anchor="start">Equipment assistant</text>
+<line x1="620" y1="106" x2="1152" y2="106" stroke="#2f566e" stroke-width="2"/>
+<rect x="776" y="128" width="348" height="56" rx="14" fill="#6fd35a"/>
+<text x="950" y="164" font-size="24" fill="#0a2130" font-weight="700" text-anchor="middle">I need a laptop, urgent</text>
+<g class="ans">
+<rect x="648" y="206" width="400" height="184" rx="12" fill="#173a50" stroke="#2f566e" stroke-width="2"/>
+<text x="672" y="244" font-size="25" fill="#ffffff" font-weight="700" text-anchor="start">Laptop: 1 available</text>
+<text x="672" y="278" font-size="22" fill="#c6d3dc" font-weight="400" text-anchor="start">Priority: high</text>
+<rect x="672" y="312" width="150" height="50" rx="8" fill="#6fd35a"/>
+<text x="747" y="345" font-size="23" fill="#0a2130" font-weight="700" text-anchor="middle">Confirm</text>
+</g>
+<rect x="56" y="456" width="1096" height="100" rx="12" fill="#0a2130" stroke="#2f566e" stroke-width="2"/>
+<text x="84" y="515" font-size="23" fill="#c6d3dc" font-weight="400" text-anchor="start">Status of this laptop</text>
+<g class="s0"><rect x="364" y="480" width="230" height="52" rx="26" fill="#173a50" stroke="#2f566e" stroke-width="2"/><text x="479" y="514" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">Available</text></g><g class="s0 on o0"><rect x="364" y="480" width="230" height="52" rx="26" fill="#6fd35a"/><text x="479" y="514" font-size="23" fill="#0a2130" font-weight="700" text-anchor="middle">Available</text></g>
+<g class="s1"><rect x="628" y="480" width="230" height="52" rx="26" fill="#173a50" stroke="#2f566e" stroke-width="2"/><text x="743" y="514" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">Loaned</text></g><g class="s1 on o1"><rect x="628" y="480" width="230" height="52" rx="26" fill="#6fd35a"/><text x="743" y="514" font-size="23" fill="#0a2130" font-weight="700" text-anchor="middle">Loaned</text></g>
+<g class="s2"><rect x="892" y="480" width="230" height="52" rx="26" fill="#173a50" stroke="#2f566e" stroke-width="2"/><text x="1007" y="514" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">Available again</text></g><g class="s2 on o2"><rect x="892" y="480" width="230" height="52" rx="26" fill="#6fd35a"/><text x="1007" y="514" font-size="23" fill="#0a2130" font-weight="700" text-anchor="middle">Available again</text></g>
+<path d="M602 506h18m-8-8l8 8-8 8" fill="none" stroke="#6fd35a" stroke-width="3"/>
+<path d="M866 506h18m-8-8l8 8-8 8" fill="none" stroke="#6fd35a" stroke-width="3"/>
+</g></svg>
